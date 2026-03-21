@@ -27,14 +27,14 @@ public class Ride {
     @Embedded
     @AttributeOverrides({
             @AttributeOverride(name="latitude", column = @Column(name="pickup_lat")),
-            @AttributeOverride(name="longiture", column = @Column(name="pickup_lng"))
+            @AttributeOverride(name="longitude", column = @Column(name="pickup_lng"))
     })
     private Location pickup;
 
     @Embedded
     @AttributeOverrides({
             @AttributeOverride(name="latitude", column = @Column(name="drop_lat")),
-            @AttributeOverride(name="longiture", column = @Column(name="drop_lng"))
+            @AttributeOverride(name="longitude", column = @Column(name="drop_lng"))
     })
     private Location drop;
 
