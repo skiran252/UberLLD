@@ -23,4 +23,7 @@ public class Driver {
 
     @Enumerated(EnumType.STRING)
     private DriverStatus status = DriverStatus.AVAILABLE;
+
+    @Version
+    private Integer version;
 }

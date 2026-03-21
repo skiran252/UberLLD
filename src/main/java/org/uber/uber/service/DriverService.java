@@ -13,7 +13,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class DriverService {
-    private DriverRepository driverRepository;
+    private final DriverRepository driverRepository;
 
     public Driver register(Driver driver) {
         driver.setStatus(DriverStatus.AVAILABLE);

@@ -13,6 +13,7 @@ import org.uber.uber.enums.RideStatus;
 import org.uber.uber.repository.DriverRepository;
 import org.uber.uber.repository.RideRepository;
 import org.uber.uber.strategy.PricingStrategy;
+import org.uber.uber.strategy.PricingStrategyFactory;
 
 @Service
 @RequiredArgsConstructor
@@ -22,7 +23,7 @@ public class RideService {
     private final RiderService riderService;
     private final DriverService driverService;
     private final PaymentService paymentService;
-    private final PricingStrategy pricingStrategy;
+    private final PricingStrategyFactory pricingStrategyFactory;
 
     @Transactional
     public Ride requestRide(RideRequestDto dto) {
@@ -39,6 +40,7 @@ public class RideService {
             throw new DriverNotAvailableException("No drivers available");
         }
 
+        PricingStrategy pricingStrategy = pricingStrategyFactory.getPricingStrategy(pickup, drop);
         double fare = pricingStrategy.calculateFare(pickup, drop);
 
         Ride ride = new Ride();
