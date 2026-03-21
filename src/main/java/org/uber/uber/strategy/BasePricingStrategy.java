@@ -1,7 +1,9 @@
 package org.uber.uber.strategy;
 
+import org.springframework.stereotype.Component;
 import org.uber.uber.model.Location;
 
+@Component
 public class BasePricingStrategy implements PricingStrategy{
     private static final double RATE_PER_KM = 10.0;
     private static final double BASE_RATE = 50.0;

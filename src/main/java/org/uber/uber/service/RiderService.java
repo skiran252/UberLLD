@@ -14,15 +14,15 @@ import java.util.List;
 public class RiderService {
     private final RiderRepository riderRepoistory;
 
-    private Rider register(Rider rider) {
+    public Rider register(Rider rider) {
         return riderRepoistory.save(rider);
     }
 
-    private Rider getById(Long id) {
+    public Rider getById(Long id) {
         return riderRepoistory.findById(id).orElseThrow( () -> new RuntimeException("Rider not found" + id));
     }
 
-    private List<Rider> getAll() {
+    public List<Rider> getAll() {
         return riderRepoistory.findAll();
     }
 }
