@@ -1,8 +1,16 @@
 package org.uber.uber.model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.uber.uber.enums.RideStatus;
 
+
+@Entity
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Ride {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
