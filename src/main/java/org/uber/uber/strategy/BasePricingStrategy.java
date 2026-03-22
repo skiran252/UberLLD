@@ -5,13 +5,11 @@ import org.uber.uber.model.Location;
 
 @Component
 public class BasePricingStrategy implements PricingStrategy{
-    private static final double RATE_PER_KM = 10.0;
-    private static final double BASE_RATE = 50.0;
 
     @Override
-    public double calculateFare(Location pickup, Location drop) {
+    public double calculateFare(Location pickup, Location drop, VehiclePricingStrategy vehiclePricing) {
         double distance = distance(pickup.getLatitude(), pickup.getLongitude(), drop.getLatitude(), drop.getLongitude());
-        return BASE_RATE + (distance * RATE_PER_KM);
+        return vehiclePricing.getBaseFare() + (distance * vehiclePricing.getPerKmRate());
     }
 
     private double distance(double lat1, double lon1, double lat2, double lon2){

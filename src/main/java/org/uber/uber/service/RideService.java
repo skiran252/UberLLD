@@ -14,6 +14,8 @@ import org.uber.uber.repository.DriverRepository;
 import org.uber.uber.repository.RideRepository;
 import org.uber.uber.strategy.PricingStrategy;
 import org.uber.uber.strategy.PricingStrategyFactory;
+import org.uber.uber.strategy.VehiclePricingStrategy;
+import org.uber.uber.factory.VehiclePricingFactory;
 
 @Service
 @RequiredArgsConstructor
@@ -24,6 +26,7 @@ public class RideService {
     private final DriverService driverService;
     private final PaymentService paymentService;
     private final PricingStrategyFactory pricingStrategyFactory;
+    private final VehiclePricingFactory vehiclePricingFactory;
 
     @Transactional
     public Ride requestRide(RideRequestDto dto) {
@@ -35,13 +38,14 @@ public class RideService {
         Location pickup = new Location(dto.getPickupLat(), dto.getPickupLon());
         Location drop = new Location(dto.getDropLat(), dto.getDropLon());
 
-        Driver driver = driverService.findNearestDriver(pickup);
+        Driver driver = driverService.findNearestDriver(pickup, dto.getRequestedVehicleType());
         if (driver == null) {
             throw new DriverNotAvailableException("No drivers available");
         }
 
         PricingStrategy pricingStrategy = pricingStrategyFactory.getPricingStrategy(pickup, drop);
-        double fare = pricingStrategy.calculateFare(pickup, drop);
+        VehiclePricingStrategy vehiclePricing = vehiclePricingFactory.getPricingStrategy(dto.getRequestedVehicleType());
+        double fare = pricingStrategy.calculateFare(pickup, drop, vehiclePricing);
 
         Ride ride = new Ride();
         ride.setRider(rider);
