@@ -26,4 +26,8 @@ public class Driver {
 
     @Version
     private Integer version;
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "vehicle_id", referencedColumnName = "id")
+    private Vehicle vehicle;
 }

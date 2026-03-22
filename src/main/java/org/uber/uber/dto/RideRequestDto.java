@@ -1,6 +1,7 @@
 package org.uber.uber.dto;
 
 import lombok.Data;
+import org.uber.uber.enums.VehicleType;
 
 @Data
 public class RideRequestDto {
@@ -9,5 +10,5 @@ public class RideRequestDto {
     private double pickupLon;
     private double dropLat;
     private double dropLon;
-
+    private VehicleType requestedVehicleType;
 }

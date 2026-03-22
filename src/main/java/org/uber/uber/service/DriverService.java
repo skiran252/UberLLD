@@ -3,6 +3,7 @@ package org.uber.uber.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.uber.uber.enums.DriverStatus;
+import org.uber.uber.enums.VehicleType;
 import org.uber.uber.model.Driver;
 import org.uber.uber.model.Location;
 import org.uber.uber.repository.DriverRepository;
@@ -28,8 +29,8 @@ public class DriverService {
         return driverRepository.findAll();
     }
 
-    public Driver findNearestDriver(Location pickup) {
-        List<Driver> available = driverRepository.findByStatus(DriverStatus.AVAILABLE);
+    public Driver findNearestDriver(Location pickup, VehicleType requestedVehicleType) {
+        List<Driver> available = driverRepository.findByStatusAndVehicle_VehicleType(DriverStatus.AVAILABLE, requestedVehicleType);
 
         return available.stream().min(Comparator.comparingDouble(d -> distance(d.getCurrentLocation(), pickup)))
                 .orElse(null);
